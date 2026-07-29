@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask MySQL App</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:90%;
+            max-width:600px;
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 30px rgba(0,0,0,.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+            margin-bottom:20px;
+        }
+
+        form{
+            display:flex;
+            gap:10px;
+            margin-bottom:20px;
+        }
+
+        input{
+            flex:1;
+            padding:12px;
+            border:2px solid #ddd;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        button{
+            padding:12px 20px;
+            border:none;
+            border-radius:8px;
+            background:#007bff;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        ul{
+            list-style:none;
+        }
+
+        li{
+            background:#f4f4f4;
+            padding:12px;
+            margin-top:10px;
+            border-left:5px solid #007bff;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Flask MySQL Messages</h1>
+
+<form action="/submit" method="POST">
+    <input
+        type="text"
+        name="new_message"
+        placeholder="Enter your message..."
+        required>
+
+    <button type="submit">
+        Submit
+    </button>
+</form>
+
+<ul>
+{% for message in messages %}
+    <li>{{ message[0] }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>

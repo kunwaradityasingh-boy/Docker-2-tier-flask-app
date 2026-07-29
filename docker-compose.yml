@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  admin:
+    image: mysql:8.0
+    container_name: admin
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin123
+      MYSQL_DATABASE: flaskdb
+    ports:
+      - "3307:3306"
+
+  flask-app:
+    build: .
+    container_name: flask-app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: admin
+      MYSQL_USER: root
+      MYSQL_PASSWORD: admin123
+      MYSQL_DB: flaskdb
+    depends_on:
+      - admin
